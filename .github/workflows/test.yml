@@ -1,0 +1,21 @@
+name: uleds
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install build and VM tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libelf-dev libssl-dev \
+            busybox-static cpio qemu-system-x86 rsync git perl
+      - name: Compare stock and patched kernels
+        run: bash test.sh

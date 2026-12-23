@@ -1,0 +1,7 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: GPL-2.0-only
+/bin/busybox mount -t devtmpfs devtmpfs /dev || exit 2
+exec </dev/console >/dev/console 2>&1
+/uleds
+echo "ULEDS_EXIT=$?"
+/bin/busybox reboot -f

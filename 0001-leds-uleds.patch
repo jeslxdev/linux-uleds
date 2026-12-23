@@ -1,0 +1,30 @@
+Subject: [PATCH] leds: uleds: Wake poll waiters on registration
+
+An application can add /dev/uleds to epoll before it writes the LED
+description. At that point uleds_poll() installs a wait queue entry
+and returns no events.
+
+Registration makes the initial brightness readable, but does not wake
+the queue. A fresh poll() sees POLLIN and read() returns the brightness,
+while the existing epoll instance can wait until the next change.
+
+Wake the waiters once registration has succeeded, as for subsequent
+brightness updates.
+
+Fixes: e381322b0190 ("leds: Introduce userspace LED class driver")
+Assisted-by: Codex:GPT-6
+---
+ drivers/leds/uleds.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/leds/uleds.c b/drivers/leds/uleds.c
+--- a/drivers/leds/uleds.c
++++ b/drivers/leds/uleds.c
+@@ -121,6 +121,7 @@ static ssize_t uleds_write(struct file *file, const char __user *buffer,
+ 
+ 	udev->new_data = true;
+ 	udev->state = ULEDS_STATE_REGISTERED;
++	wake_up_interruptible(&udev->waitq);
+ 	ret = count;
+ 
+ out:
