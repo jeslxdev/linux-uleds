@@ -15,6 +15,7 @@ Codex (GPT-6) identified the missed wakeup and drafted the change
 and its regression test during a review of the LED driver.
 
 Fixes: e381322b0190 ("leds: Introduce userspace LED class driver")
+Signed-off-by: João Lima <joaoemanuel.slima@gmail.com>
 ---
  drivers/leds/uleds.c | 1 +
  1 file changed, 1 insertion(+)
