@@ -11,8 +11,10 @@ while the existing epoll instance can wait until the next change.
 Wake the waiters once registration has succeeded, as for subsequent
 brightness updates.
 
+Codex (GPT-6) identified the missed wakeup and drafted the change
+and its regression test during a review of the LED driver.
+
 Fixes: e381322b0190 ("leds: Introduce userspace LED class driver")
-Assisted-by: Codex:GPT-6
 ---
  drivers/leds/uleds.c | 1 +
  1 file changed, 1 insertion(+)

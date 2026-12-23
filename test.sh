@@ -10,7 +10,11 @@ jobs=${JOBS:-$(nproc)}
 
 git init -q "$work/linux"
 cd "$work/linux"
-git fetch -q --depth=1 https://github.com/torvalds/linux.git "$rev"
+git remote add origin https://github.com/torvalds/linux.git
+# Let checkpatch verify the Fixes line without downloading the old tree.
+git fetch -q --no-tags --depth=1 --filter=tree:0 origin \
+    e381322b0190c1253d347de3f28b5c37756fb651
+git fetch -q --no-tags --depth=1 origin "$rev"
 git checkout -q --detach FETCH_HEAD
 test "$(git rev-parse HEAD)" = "$rev"
 echo "Linux $rev"
